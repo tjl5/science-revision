@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مراجعة الدروس الداخلة في الاختبار الثالث – علوم رابع</title>
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خطوط عربية واضحة ومبهجة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            color: #1e293b;
+            /* خلفية مبهجة بتدرجات سماوية وبنفسجية باستيل ووردية ونعناعية */
+            background:
+                radial-gradient(circle at 10% 15%, rgba(186, 230, 253, 0.92) 0%, transparent 45%),
+                radial-gradient(circle at 90% 10%, rgba(251, 207, 232, 0.88) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(167, 243, 208, 0.82) 0%, transparent 45%),
+                radial-gradient(circle at 15% 88%, rgba(221, 214, 254, 0.92) 0%, transparent 45%),
+                linear-gradient(135deg, #f0f9ff 0%, #fdf2f8 50%, #ecfdf5 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* حركات انتقالية ممتعة */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        .animate-float { animation: float 3.2s ease-in-out infinite; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake { animation: shake 0.4s ease-in-out; }
+
+        /* أزرار ثلاثية الأبعاد لطيفة */
+        .game-btn {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+        }
+        .game-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.14);
+        }
+
+        /* تنسيق عناصر السحب والإفلات / اللمس - محسن للجوال والآيباد والكمبيوتر */
+        .drag-chip {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            cursor: grab;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+        }
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+        .drag-chip.selected-chip {
+            outline: 3.5px solid #f59e0b;
+            outline-offset: 2px;
+            transform: scale(1.07);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+        .drag-ghost {
+            position: fixed !important;
+            z-index: 9999 !important;
+            pointer-events: none !important;
+            transform: translate(-50%, -50%) scale(1.1) !important;
+            box-shadow: 0 14px 30px rgba(79, 70, 229, 0.4) !important;
+            opacity: 0.96 !important;
+            margin: 0 !important;
+            transition: none !important;
+        }
+
+        /* تمييز الخانة أو منطقة التجمع عند مرور البطاقة فوقها */
+        .sl.drag-over {
+            border-color: #f59e0b !important;
+            background-color: #fef3c7 !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+        }
+        #pool.drag-over {
+            border-color: #0ea5e9 !important;
+            background-color: #e0f2fe !important;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.22);
+        }
+
+        .sl.slot-ok {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+        }
+        .sl.slot-no {
+            border-color: #f43f5e !important;
+            background-color: #fff1f2 !important;
+        }
+
+        /* قصاصات الاحتفال */
+        .confetti-piece {
+            position: fixed;
+            z-index: 9990;
+            font-size: 1.6rem;
+            pointer-events: none;
+            animation: flyConfetti 1.25s ease-out forwards;
+        }
+        @keyframes flyConfetti {
+            0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+            100% {
+                transform: translate(var(--dx), calc(var(--dy) + 340px)) rotate(var(--rot)) scale(0.75);
+                opacity: 0;
+            }
+        }
+
+        /* طباعة شهادة التقدير */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-area, #certificate-area * { visibility: visible; }
+            #certificate-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 24px;
+                box-shadow: none !important;
+                border: 8px double #6366f1 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-2 sm:p-5">
+
+    <!-- الإطار الرئيسي للعبة -->
+    <main class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-white overflow-hidden my-2">
+
+        <!-- الشريط العلوي الملوّن -->
+        <header class="bg-gradient-to-l from-sky-500 via-purple-500 to-pink-400 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white/25 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shadow-inner backdrop-blur-sm">
+                    🔬
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-2xl font-black tracking-tight leading-snug drop-shadow-sm">
+                        مراجعة الدروس الداخلة في الاختبار الثالث – علوم رابع
+                    </h1>
+                    <p class="text-xs sm:text-sm text-sky-50 font-bold">
+                        مدرسة شهركان الابتدائية للبنات • إشراف المعلمة: أ/ إنعام الشاخوري
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم بالصوت والموسيقى -->
+            <div class="flex items-center gap-2 no-print">
+                <button id="music-btn" onclick="toggleMusic()" class="bg-white/25 hover:bg-white/35 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer" title="تشغيل / كتم الموسيقى">
+                    <span id="music-icon">🎵</span>
+                    <span class="hidden sm:inline" id="music-text">الموسيقى</span>
+                </button>
+                <button id="sfx-btn" onclick="toggleSfx()" class="bg-white/25 hover:bg-white/35 text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer" title="تشغيل / كتم المؤثرات">
+                    <span id="sfx-icon">🔊</span>
+                    <span class="hidden sm:inline" id="sfx-text">المؤثرات</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== 1. شاشة البداية وتسجيل الطالبة ==================== -->
+        <section id="start-screen" class="p-6 sm:p-10 text-center pop-in">
+            <div class="inline-flex items-center gap-2 bg-gradient-to-l from-purple-100 via-pink-100 to-sky-100 text-purple-800 px-5 py-2 rounded-full text-xs sm:text-sm font-black mb-4 border-2 border-purple-200 shadow-sm">
+                <span>✨</span>
+                <span>مدرسة شهركان الابتدائية للبنات • معلمة المادة: أ/ إنعام الشاخوري</span>
+                <span>✨</span>
+            </div>
+
+            <div class="text-5xl sm:text-6xl mb-3 animate-float">🦋🧪💎</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-l from-sky-600 via-purple-600 to-pink-500 mb-3">
+                أهلاً بكِ يا عالمة المستقبل!
+            </h2>
+            <p class="text-slate-600 max-w-xl mx-auto mb-6 text-sm sm:text-lg font-semibold leading-relaxed">
+                هيا نلعب ونراجع <span class="text-purple-600 font-extrabold">35 سؤالاً ممتعاً</span> في المملكة الحيوانية، والمادة وخصائصها، وتغيرات المادة! كل إجابة صحيحة تمنحكِ نقاطاً ونجوماً ومفاجآت 🎉
+            </p>
+
+            <!-- نموذج إدخال اسم الطالبة والصف -->
+            <div class="max-w-md mx-auto bg-gradient-to-br from-sky-50 via-white to-pink-50 p-6 rounded-3xl border-2 border-sky-200 shadow-md text-right space-y-4 mb-7">
+                <div>
+                    <label for="student-name" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                        اسم الطالبة الثلاثي <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="student-name" placeholder="اكتبي اسمكِ الجميل هنا..."
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none text-slate-800 font-bold bg-white shadow-inner transition">
+                </div>
+                <div>
+                    <label for="student-class" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+                        الصف والفرقة <span class="text-rose-500">*</span>
+                    </label>
+                    <select id="student-class"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none text-slate-800 font-bold bg-white shadow-inner transition">
+                        <option value="الرابع / 1">الرابع / 1</option>
+                        <option value="الرابع / 2">الرابع / 2</option>
+                        <option value="الرابع / 3">الرابع / 3</option>
+                        <option value="الرابع / 4">الرابع / 4</option>
+                        <option value="الرابع / 5">الرابع / 5</option>
+                    </select>
+                </div>
+
+                <!-- رسالة تنبيه داخلية بدلاً من alert -->
+                <div id="login-error" class="hidden bg-rose-50 text-rose-600 text-sm font-extrabold p-3 rounded-2xl border-2 border-rose-200 text-center">
+                    ⚠️ فضلاً اكتبي اسمكِ الثلاثي أولاً لنبدأ التحدي!
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="game-btn bg-gradient-to-l from-emerald-500 via-teal-500 to-sky-500 text-white text-lg sm:text-xl font-black px-10 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3 shadow-lg">
+                <span>ابدئي التحدي الآن</span>
+                <span>🚀</span>
+            </button>
+        </section>
+
+        <!-- ==================== 2. شاشة الأسئلة واللعب ==================== -->
+        <section id="quiz-screen" class="hidden p-4 sm:p-7">
+            <!-- شريط معلومات الطالبة والتقدم -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-l from-sky-50 via-purple-50 to-pink-50 p-3 sm:p-4 rounded-2xl border-2 border-purple-100 mb-4 shadow-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="display-student" class="bg-sky-100 text-sky-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold border border-sky-200">الطالبة: -</span>
+                    <span id="display-class" class="bg-pink-100 text-pink-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold border border-pink-200">الرابع</span>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="text-xs sm:text-sm font-black text-slate-700">
+                        السؤال <span id="q-current" class="text-purple-600 text-base">1</span> / <span id="q-total">35</span>
+                    </div>
+                    <div class="bg-amber-100 border-2 border-amber-300 text-amber-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1 shadow-sm">
+                        <span>⭐</span>
+                        <span id="score-display">0</span>
+                        <span id="streak-badge" class="hidden mr-1 text-orange-600">🔥</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم الملون -->
+            <div class="w-full bg-slate-200/80 h-3.5 rounded-full overflow-hidden mb-5 p-0.5 shadow-inner">
+                <div id="progress-bar" class="bg-gradient-to-l from-emerald-400 via-sky-400 to-purple-500 h-full rounded-full transition-all duration-500" style="width: 3%;"></div>
+            </div>
+
+            <!-- بطاقة السؤال الديناميكية -->
+            <div id="question-card" class="bg-gradient-to-b from-white to-sky-50/40 rounded-3xl border-2 border-sky-100 p-4 sm:p-6 shadow-md pop-in">
+                <div class="mb-3 flex items-center justify-between gap-2">
+                    <span id="q-badge" class="bg-gradient-to-l from-purple-100 to-pink-100 text-purple-800 border border-purple-200 text-xs sm:text-sm font-black px-3.5 py-1 rounded-full">
+                        اختر الإجابة الصحيحة
+                    </span>
+                </div>
+
+                <h3 id="question-text" class="text-lg sm:text-2xl font-black text-slate-800 leading-relaxed mb-4">
+                    نص السؤال...
+                </h3>
+
+                <!-- منطقة الرسم التوضيحي أو الجدول -->
+                <div id="visual-container" class="hidden mb-5 flex justify-center"></div>
+
+                <!-- منطقة التفاعل (خيارات أو سحب وإفلات) -->
+                <div id="interaction-area"></div>
+
+                <!-- صندوق التغذية الراجعة -->
+                <div id="feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 pop-in">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="text-3xl">🎉</div>
+                        <div class="flex-1">
+                            <h4 id="feedback-title" class="font-black text-base sm:text-lg mb-0.5">أحسنتِ!</h4>
+                            <p id="feedback-detail" class="text-sm font-bold"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر السؤال التالي -->
+                <div class="mt-5 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden game-btn bg-gradient-to-l from-purple-600 to-indigo-600 text-white font-black px-8 py-3.5 rounded-2xl text-base sm:text-lg items-center gap-2 cursor-pointer">
+                        <span>السؤال التالي</span>
+                        <span>⬅️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. شاشة النهاية وشهادة التقدير ==================== -->
+        <section id="result-screen" class="hidden p-4 sm:p-8 pop-in">
+            <div id="certificate-area" class="bg-gradient-to-b from-amber-50 via-white to-sky-50 border-4 border-double border-purple-400 rounded-[2rem] p-6 sm:p-10 text-center shadow-xl">
+                <div class="text-4xl sm:text-5xl mb-2" id="cert-stars">⭐⭐⭐</div>
+                <p class="text-xs sm:text-sm font-extrabold text-sky-600 tracking-wide">مملكة البحرين • وزارة التربية والتعليم</p>
+                <p class="text-sm sm:text-base font-black text-purple-800 mb-4">مدرسة شهركان الابتدائية للبنات</p>
+
+                <div class="inline-block bg-gradient-to-l from-sky-500 via-purple-500 to-pink-500 text-white px-6 py-2 rounded-full text-lg sm:text-2xl font-black mb-5 shadow-md">
+                    🏆 شهادة تقدير وتفوق 🏆
+                </div>
+
+                <p class="text-slate-600 font-bold text-sm sm:text-lg mb-1">تمنح معلمة المادة هذه الشهادة بكل فخر واعتزاز للطالبة المتميزة:</p>
+                <h2 id="cert-student-name" class="text-2xl sm:text-4xl font-black text-indigo-800 my-2 underline decoration-amber-400 decoration-wavy underline-offset-8">
+                    اسم الطالبة
+                </h2>
+                <p class="text-base sm:text-lg font-extrabold text-pink-600 mb-4">
+                    الصف: <span id="cert-student-class">الرابع</span>
+                </p>
+
+                <p class="text-slate-700 font-semibold max-w-xl mx-auto mb-6 text-sm sm:text-base leading-relaxed">
+                    لإتمامها بنجاح <span class="font-black text-purple-700">مراجعة الدروس الداخلة في الاختبار الثالث – علوم رابع</span> بجد واجتهاد وتميز!
+                </p>
+
+                <!-- بطاقات النتيجة -->
+                <div class="max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                        <span class="block text-xs text-emerald-700 font-bold">الإجابات الصحيحة</span>
+                        <span id="cert-correct" class="text-xl sm:text-2xl font-black text-emerald-700">0 / 35</span>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <span class="block text-xs text-amber-700 font-bold">مجموع النقاط</span>
+                        <span id="cert-score" class="text-xl sm:text-2xl font-black text-amber-600">0</span>
+                    </div>
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+                        <span class="block text-xs text-purple-700 font-bold">التقدير</span>
+                        <span id="cert-grade" class="text-lg sm:text-xl font-black text-purple-700">ممتاز 🌟</span>
+                    </div>
+                </div>
+
+                <!-- التوقيع والختم -->
+                <div class="flex flex-col sm:flex-row items-center justify-around gap-4 pt-4 border-t-2 border-dashed border-purple-200 text-sm font-extrabold">
+                    <div>
+                        <p class="text-slate-500 text-xs">إشراف معلمة المادة</p>
+                        <p class="text-indigo-900 text-base sm:text-lg font-black">أ/ إنعام الشاخوري</p>
+                    </div>
+                    <div class="w-16 h-16 rounded-full bg-amber-100 border-2 border-dashed border-amber-500 flex items-center justify-center text-amber-700 text-xs font-black rotate-12 shadow-sm">
+                        بطلة<br>العلوم
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs">المدرسة</p>
+                        <p class="text-indigo-900 text-sm sm:text-base font-black">مدرسة شهركان الابتدائية للبنات</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار ما بعد النهاية -->
+            <div class="no-print mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button id="review-mistakes-btn" onclick="toggleMistakes()" class="hidden game-btn bg-rose-500 hover:bg-rose-600 text-white font-black px-6 py-3.5 rounded-2xl items-center gap-2 cursor-pointer">
+                    <span>🔍</span>
+                    <span>مراجعة أخطائي (<span id="mistakes-count">0</span>)</span>
+                </button>
+                <button onclick="window.print()" class="game-btn bg-emerald-500 hover:bg-emerald-600 text-white font-black px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                    <span>🖨️</span>
+                    <span>طباعة / حفظ الشهادة</span>
+                </button>
+                <button onclick="restartGame()" class="game-btn bg-gradient-to-l from-sky-500 to-purple-600 text-white font-black px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                    <span>🔄</span>
+                    <span>إعادة اللعب بترتيب جديد</span>
+                </button>
+            </div>
+
+            <!-- قائمة مراجعة الأخطاء -->
+            <div id="mistakes-section" class="hidden no-print mt-7 bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 pop-in">
+                <h3 class="text-lg sm:text-xl font-black text-rose-800 mb-4 flex items-center gap-2">
+                    <span>📝</span>
+                    <span>الأسئلة التي تحتاج إلى مراجعة:</span>
+                </h3>
+                <div id="mistakes-list" class="space-y-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="no-print text-center text-xs font-bold text-slate-600 mt-2 mb-3">
+        مراجعة الدروس الداخلة في الاختبار الثالث – علوم رابع • مدرسة شهركان الابتدائية للبنات
+    </footer>
+
+    <script>
+        /* =====================================================================
+           1. نظام الصوت والموسيقى (Web Audio API)
+           ===================================================================== */
+        let audioCtx = null;
+        let musicOn = true;
+        let sfxOn = true;
+        let musicTimer = null;
+        let musicStep = 0;
+
+        function getAudioCtx() {
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.14, type = 'sine', volume = 0.12, delay = 0) {
+            const c = getAudioCtx();
+            if (!c) return;
+            try {
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                const t = c.currentTime + delay;
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(volume, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(t);
+                osc.stop(t + duration);
+            } catch (e) {}
+        }
+
+        function playSfx(kind) {
+            if (!sfxOn) return;
+            if (kind === 'click') {
+                playTone(640, 0.07, 'sine', 0.09);
+            } else if (kind === 'correct') {
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, 0.22, 'triangle', 0.16, idx * 0.08));
+            } else if (kind === 'wrong') {
+                playTone(230, 0.22, 'sawtooth', 0.1, 0);
+                playTone(165, 0.3, 'sawtooth', 0.1, 0.12);
+            } else if (kind === 'victory') {
+                [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, idx) => playTone(f, 0.28, 'triangle', 0.16, idx * 0.11));
+            }
+        }
+
+        const melodyNotes = [523, 587, 659, 784, 659, 587, 523, 659, 784, 880, 784, 659, 587, 659, 523, 392];
+        const bassNotes = [131, 196, 175, 196];
+
+        function startMusicLoop() {
+            clearInterval(musicTimer);
+            if (!musicOn) return;
+            musicTimer = setInterval(() => {
+                const k = musicStep++;
+                playTone(melodyNotes[k % melodyNotes.length], 0.28, 'sine', 0.025);
+                if (k % 2 === 0) playTone(bassNotes[(k >> 1) % bassNotes.length], 0.45, 'sine', 0.035);
+            }, 300);
+        }
+
+        function toggleMusic() {
+            musicOn = !musicOn;
+            document.getElementById('music-icon').textContent = musicOn ? '🎵' : '🔇';
+            document.getElementById('music-text').textContent = musicOn ? 'الموسيقى' : 'مكتومة';
+            if (musicOn) startMusicLoop();
+            else clearInterval(musicTimer);
+        }
+
+        function toggleSfx() {
+            sfxOn = !sfxOn;
+            document.getElementById('sfx-icon').textContent = sfxOn ? '🔊' : '🔈';
+            document.getElementById('sfx-text').textContent = sfxOn ? 'المؤثرات' : 'مكتومة';
+            if (sfxOn) playSfx('click');
+        }
+
+        function launchConfetti(x, y) {
+            const emojis = ['⭐', '✨', '🎈', '💖', '🦋', '🌟', '🎉', '💙'];
+            for (let k = 0; k < 20; k++) {
+                const el = document.createElement('span');
+                el.className = 'confetti-piece';
+                el.textContent = emojis[k % emojis.length];
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--dx', (Math.random() * 340 - 170) + 'px');
+                el.style.setProperty('--dy', (Math.random() * -240 - 40) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1300);
+            }
+        }
+
+        /* =====================================================================
+           2. جدول المقارنة ومخطط SVG لتحولات المادة
+           ===================================================================== */
+        const materialsTableHTML = `
+            <div class="w-full overflow-x-auto rounded-2xl border-2 border-sky-200 shadow-sm bg-white">
+                <table class="w-full text-center border-collapse text-sm sm:text-base font-bold">
+                    <thead>
+                        <tr class="bg-gradient-to-l from-sky-500 to-purple-500 text-white">
+                            <th class="p-3 border border-sky-300">الخاصية</th>
+                            <th class="p-3 border border-sky-300">مادة ١</th>
+                            <th class="p-3 border border-sky-300">مادة ٢</th>
+                            <th class="p-3 border border-sky-300">مادة ٣</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-sky-50/50">
+                            <td class="p-3 border border-slate-200 text-slate-800">تغوص في الماء</td>
+                            <td class="p-3 border border-slate-200 text-emerald-700">نعم</td>
+                            <td class="p-3 border border-slate-200 text-rose-600">لا</td>
+                            <td class="p-3 border border-slate-200 text-emerald-700">نعم</td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="p-3 border border-slate-200 text-slate-800">تحترق بسهولة</td>
+                            <td class="p-3 border border-slate-200 text-rose-600">لا</td>
+                            <td class="p-3 border border-slate-200 text-emerald-700">نعم</td>
+                            <td class="p-3 border border-slate-200 text-rose-600">لا</td>
+                        </tr>
+                        <tr class="bg-purple-50/40">
+                            <td class="p-3 border border-slate-200 text-slate-800">تنجذب للمغناطيس</td>
+                            <td class="p-3 border border-slate-200 text-emerald-700">نعم</td>
+                            <td class="p-3 border border-slate-200 text-rose-600">لا</td>
+                            <td class="p-3 border border-slate-200 text-rose-600">لا</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        const statesDiagramSVG = `
+            <div class="w-full max-w-lg bg-gradient-to-br from-sky-50 via-white to-pink-50 rounded-3xl p-4 border-2 border-purple-200 shadow-inner">
+                <svg viewBox="0 0 540 210" class="w-full h-auto" role="img" aria-label="مخطط تحولات حالات المادة">
+                    <defs>
+                        <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#f97316"/>
+                        </marker>
+                        <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L8,3 z" fill="#0ea5e9"/>
+                        </marker>
+                    </defs>
+
+                    <!-- صلبة -->
+                    <rect x="395" y="65" width="125" height="80" rx="22" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3.5"/>
+                    <text x="457" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#4c1d95">🧊 صلبة</text>
+                    <text x="457" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">دقائق متماسكة</text>
+
+                    <!-- سائلة -->
+                    <rect x="208" y="65" width="125" height="80" rx="22" fill="#bae6fd" stroke="#0284c7" stroke-width="3.5"/>
+                    <text x="270" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#0c4a6e">💧 سائلة</text>
+                    <text x="270" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">دقائق متقاربة</text>
+
+                    <!-- غازية -->
+                    <rect x="20" y="65" width="125" height="80" rx="22" fill="#fbcfe8" stroke="#db2777" stroke-width="3.5"/>
+                    <text x="82" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#831843">☁️ غازية</text>
+                    <text x="82" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#be185d">دقائق متباعدة</text>
+
+                    <!-- صلبة -> سائلة (تسخين / انصهار) -->
+                    <path d="M393 80 Q363 40 335 76" fill="none" stroke="#f97316" stroke-width="4" marker-end="url(#arrOrange)"/>
+                    <text x="364" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#ea580c">تسخين 🔥</text>
+
+                    <!-- سائلة -> صلبة (تبريد / تجمد) -->
+                    <path d="M333 132 Q363 172 391 136" fill="none" stroke="#0ea5e9" stroke-width="4" marker-end="url(#arrBlue)"/>
+                    <text x="364" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="#0284c7">تبريد ❄️</text>
+
+                    <!-- سائلة -> غازية (تسخين / تبخر) -->
+                    <path d="M206 80 Q176 40 148 76" fill="none" stroke="#f97316" stroke-width="4" marker-end="url(#arrOrange)"/>
+                    <text x="176" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#ea580c">تسخين 🔥</text>
+
+                    <!-- غازية -> سائلة (تبريد / تكثف) -->
+                    <path d="M146 132 Q176 172 204 136" fill="none" stroke="#0ea5e9" stroke-width="4" marker-end="url(#arrBlue)"/>
+                    <text x="176" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="#0284c7">تبريد ❄️</text>
+                </svg>
+            </div>
+        `;
+
+        /* =====================================================================
+           3. بنك الأسئلة الكامل (35 سؤالاً: 25 اختيار من متعدد + 10 سحب وإفلات)
+           ===================================================================== */
+        const questionsData = [
+            // 25 سؤال اختيار من متعدد (الخيار الأول هو الصحيح ويُخلط عشوائياً عند العرض)
+            { t: 'm', q: 'أي حيوان لا ينتمي للحشرات؟', o: ['العنكبوت', 'الجرادة', 'الفراشة', 'النملة'] },
+            { t: 'm', q: 'الحيوانات التي لها عمود فقري هي:', o: ['الحيوانات الفقارية', 'الحيوانات اللافقارية', 'الرخويات', 'الحشرات'] },
+            { t: 'm', q: 'يُصنف الربيان من شعبة المفصليات ومن طائفة:', o: ['القشريات', 'الحشرات', 'العنكبيات', 'عديدات الأرجل'] },
+            { t: 'm', q: 'أي حيوان ينتمي إلى اللافقاريات؟', o: ['قنديل البحر', 'الحمامة', 'السمكة', 'الفيل'] },
+            { t: 'm', q: 'المجموعة التي تنتمي إلى الحيوانات الفقارية:', o: ['الزواحف', 'شوكيات الجلد', 'الديدان', 'الرخويات'] },
+            { t: 'm', q: 'فسري: لماذا تأكل الحيوانات ذوات الدم الحار أكثر من ذوات الدم البارد؟', o: ['لتبقي حرارة أجسامها ثابتة', 'لأنها أكبر حجماً دائماً', 'لأنها لا تتحرك', 'لتنام أكثر'] },
+            { t: 'm', q: 'أي العبارات التالية صحيحة؟', o: ['المادة هي كل شيء له كتلة ويشغل حيزاً', 'الضوء يعتبر مادة', 'الحجم هو كمية المادة المكونة للجسم', 'المغناطيسية هي قوة دفع السائل أو الغاز للجسم إلى أعلى'] },
+            { t: 'm', q: 'فسري: لماذا تصنع السفن من الخشب المجوف؟', o: ['لأن كثافتها تقل فتطفو على الماء', 'لأنها تصبح أثقل', 'لأنها تنجذب للمغناطيس', 'لكي تغوص'] },
+            { t: 'm', q: 'عند تسخين المادة وتبريدها، ماذا يحدث لسرعة الدقائق والمسافة بينها؟', o: ['عند التسخين تزيد السرعة وتزيد المسافة، وعند التبريد تقل السرعة وتقل المسافة', 'عند التسخين تقل السرعة وتقل المسافة، وعند التبريد تزيد', 'تزيد السرعة وتقل المسافة عند التسخين', 'لا تتغير في الحالتين'] },
+            { t: 'm', q: 'يتحول لون الأواني النحاسية مع الوقت إلى الأخضر المزرق. ما نوع التغير؟', o: ['كيميائي لأنه نتجت مادة جديدة', 'فيزيائي لأن اللون فقط تغير', 'فيزيائي لأن الشكل لم يتغير', 'لا يوجد تغير'] },
+            { t: 'm', q: 'حلزون البحر ينتمي إلى مجموعة:', o: ['الرخويات', 'الديدان الحلقية', 'الإسفنجيات', 'الحشرات'] },
+            { t: 'm', q: 'كيف تختلف العناكب عن الحشرات؟', o: ['في عدد الأرجل والجسم والأجنحة', 'في أن لها عموداً فقرياً', 'في أنها من الثدييات', 'لا تختلف'] },
+            { t: 'm', q: 'العقرب من ذوات الدم البارد، لماذا يدفن نفسه تحت الرمال نهاراً؟', o: ['ليمنع ارتفاع حرارة جسمه كثيراً', 'ليجد طعامه', 'ليبقى بعيداً عن الماء', 'ليمنع انخفاض حرارة جسمه'] },
+            { t: 'm', q: 'مجموعة فيها حشرة وحبار وحصان وإسفنج ودودة أرض، وأخرى فيها مشروم وخميرة وعفن. ماذا تمثلان؟', o: ['حيوانات وفطريات', 'حيوانات ونباتات', 'بحرية وبرية', 'ذاتية التغذية وغير ذاتية'] },
+            { t: 'm', q: 'كيف نميز بين مكعبين متشابهين أحدهما من الحديد والآخر من الخشب؟', o: ['الحديد ينجذب للمغناطيس وينغمر في الماء والخشب يطفو', 'الخشب ينجذب للمغناطيس', 'كلاهما يطفو', 'لا يمكن التمييز'] },
+            { t: 'm', q: 'مزيج نشا الذرة والماء يمكن تصنيفه:', o: ['صلب عند الضغط عليه بسرعة وسائل عند تركه', 'صلب دائماً', 'سائل دائماً', 'غاز'] },
+            { t: 'm', q: 'أي مما يلي يعد مادة؟', o: ['الهواء', 'الحرارة', 'الضوء', 'الصوت'] },
+            { t: 'm', q: 'مقدار الفراغ الذي يشغله الجسم يسمى:', o: ['الحجم', 'الكتلة', 'الطفو', 'المغناطيسية'] },
+            { t: 'm', q: 'تختفي تجمعات الماء على الطرقات بسرعة في اليوم الحار، ماذا حدث للماء؟', o: ['يتبخر ويتحول من سائل إلى غاز', 'يتجمد', 'يتكثف', 'ينصهر'] },
+            { t: 'm', q: 'صناعة النسيج في بني جمرة، ما نوع التغير فيها؟', o: ['فيزيائي لأنه تغير في شكل المادة فقط', 'كيميائي لأنه ينتج مادة جديدة', 'لا يوجد تغير'] },
+            { t: 'm', q: 'أي نشاط ينتج عنه نوع مختلف من المادة؟', o: ['ترك مسمار بالخارج فصدأ', 'تحطم زجاج إلى قطع', 'شد رباط مطاطي حتى انقطع', 'بري قلم رصاص'] },
+            { t: 'm', q: 'قدرة المادة على جذب بعض الأجسام المعدنية تسمى:', o: ['المغناطيسية', 'الطفو', 'الكتلة', 'الحجم'] },
+            { t: 'm', q: 'كمية المادة المكونة للجسم وتقاس بالكيلوجرام تسمى:', o: ['الكتلة', 'الحجم', 'الطفو', 'المغناطيسية'] },
+            { t: 'm', q: 'التغير الذي ينتج عنه مواد جديدة هو:', o: ['التغير الكيميائي', 'التغير الفيزيائي', 'التبخر', 'الانصهار'] },
+            { t: 'm', q: 'قوة دفع السائل أو الغاز للجسم إلى أعلى تسمى:', o: ['الطفو', 'المغناطيسية', 'الكتلة', 'الحجم'] },
+
+            // 10 أسئلة سحب وإفلات / لمس وتصنيف تفاعلية (b=1 تسمح بأكثر من بطاقة في الخانة)
+            { t: 's', b: 1, q: 'اسحبي كل حيوان إلى مكانه: ثدي أو غير ثدي', s: [['ثدي', ['الخفاش', 'الكلب', 'الماعز', 'الفأر']], ['غير ثدي', ['العصفور', 'الفراشة', 'السحلية', 'الوزة']]] },
+            { t: 's', q: 'اسحبي كل وصف إلى حالة المادة المناسبة:', s: [['الصلبة', ['شكل وحجم ثابتان']], ['السائلة', ['حجم ثابت وشكل يتغير']], ['الغازية', ['شكل وحجم غير ثابتين']]] },
+            { t: 's', q: 'من الجدول: اسحبي رقم المادة إلى اسمها', h: materialsTableHTML, s: [['الخشب', ['مادة ٢']], ['الصخر', ['مادة ٣']], ['الحديد', ['مادة ١']]] },
+            { t: 's', q: 'اسحبي اسم العملية إلى مكانها في المخطط:', h: statesDiagramSVG, s: [['صلبة ← سائلة', ['الانصهار']], ['سائلة ← صلبة', ['التجمد']], ['سائلة ← غازية', ['التبخر']], ['غازية ← سائلة', ['التكثف']]] },
+            { t: 's', b: 1, q: 'صنفي الدلائل: دليل على تغير فيزيائي أم كيميائي؟', s: [['دليل فيزيائي', ['تغير الشكل', 'تغير الحجم', 'تغير الحالة']], ['دليل كيميائي', ['تصاعد غازات', 'تغير اللون والرائحة', 'انطلاق ضوء وحرارة']]] },
+            { t: 's', b: 1, q: 'صنفي التغيرات إلى فيزيائي وكيميائي:', s: [['فيزيائي', ['خياطة الملابس', 'غليان الماء']], ['كيميائي', ['تعفن الطعام', 'تسوس الأسنان']]] },
+            { t: 's', q: 'اسحبي كل حيوان إلى مجموعته:', s: [['دودة الأرض', ['الديدان الحلقية']], ['إسفنج البحر', ['الإسفنجيات']], ['نجم البحر', ['شوكيات الجلد']], ['العنكبوت', ['المفصليات']]] },
+            { t: 's', b: 1, q: 'صنفي الأمثلة إلى صلب وسائل وغاز:', s: [['صلب', ['كتاب', 'حجر']], ['سائل', ['عصير', 'ماء']], ['غاز', ['أكسجين', 'هيليوم']]] },
+            { t: 's', b: 1, q: 'صنفي إلى تغير فيزيائي وتغير كيميائي:', s: [['فيزيائي', ['قطع الخشب', 'كسر الزجاج', 'تبخر الماء', 'تفتيت الصخور']], ['كيميائي', ['حرق الورق', 'طبخ البيض', 'صدأ الحديد', 'الألعاب النارية']]] },
+            { t: 's', b: 1, q: 'صنفي إلى فقاريات ولافقاريات:', s: [['فقاريات', ['الفيل', 'الحمامة', 'السمكة']], ['لافقاريات', ['قنديل البحر', 'دودة الأرض', 'الإسفنج']]] }
+        ];
+
+        /* =====================================================================
+           4. حالة اللعبة ومنطق التشغيل
+           ===================================================================== */
+        let studentName = '';
+        let studentClass = '';
+        let shuffledQ = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let streak = 0;
+        let mistakes = [];
+        let selectedChip = null;
+        let locked = false;
+
+        const slotColors = [
+            'border-sky-300 bg-sky-50/75',
+            'border-purple-300 bg-purple-50/75',
+            'border-pink-300 bg-pink-50/75',
+            'border-emerald-300 bg-emerald-50/75'
+        ];
+        const chipGradients = [
+            'from-sky-500 to-blue-500',
+            'from-purple-500 to-indigo-500',
+            'from-pink-500 to-rose-500',
+            'from-emerald-500 to-teal-500',
+            'from-amber-500 to-orange-500'
+        ];
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function startGame() {
+            const nameVal = document.getElementById('student-name').value.trim();
+            const classVal = document.getElementById('student-class').value;
+            const errBox = document.getElementById('login-error');
+
+            if (!nameVal) {
+                errBox.classList.remove('hidden');
+                errBox.classList.add('shake');
+                playSfx('wrong');
+                setTimeout(() => errBox.classList.remove('shake'), 400);
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            studentName = nameVal;
+            studentClass = classVal;
+            getAudioCtx();
+            playSfx('click');
+            startMusicLoop();
+
+            initSession();
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+        }
+
+        function initSession() {
+            shuffledQ = shuffle(questionsData);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            streak = 0;
+            mistakes = [];
+
+            document.getElementById('display-student').textContent = `الطالبة: ${studentName}`;
+            document.getElementById('display-class').textContent = studentClass;
+            document.getElementById('q-total').textContent = shuffledQ.length;
+            updateScoreUI();
+            showQuestion();
+        }
+
+        function restartGame() {
+            playSfx('click');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('mistakes-section').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            startMusicLoop();
+            initSession();
+        }
+
+        function updateScoreUI() {
+            document.getElementById('score-display').textContent = score;
+            const sb = document.getElementById('streak-badge');
+            if (streak > 1) {
+                sb.textContent = `🔥${streak}`;
+                sb.classList.remove('hidden');
+            } else {
+                sb.classList.add('hidden');
+            }
+        }
+
+        function showQuestion() {
+            const q = shuffledQ[currentIndex];
+            selectedChip = null;
+            locked = false;
+
+            document.getElementById('q-current').textContent = currentIndex + 1;
+            document.getElementById('progress-bar').style.width = `${Math.max(3, (currentIndex / shuffledQ.length) * 100)}%`;
+            document.getElementById('q-badge').textContent = q.t === 'm' ? '🎯 اختيار من متعدد' : '🧩 سحب وإفلات / لمس وتصنيف';
+            document.getElementById('question-text').textContent = q.q;
+
+            const vis = document.getElementById('visual-container');
+            if (q.h) {
+                vis.innerHTML = q.h;
+                vis.classList.remove('hidden');
+            } else {
+                vis.innerHTML = '';
+                vis.classList.add('hidden');
+            }
+
+            const fb = document.getElementById('feedback-box');
+            fb.classList.add('hidden');
+            const nx = document.getElementById('next-btn');
+            nx.classList.add('hidden');
+            nx.classList.remove('inline-flex');
+
+            const card = document.getElementById('question-card');
+            card.classList.remove('pop-in');
+            void card.offsetWidth;
+            card.classList.add('pop-in');
+
+            const area = document.getElementById('interaction-area');
+            area.innerHTML = '';
+
+            if (q.t === 'm') renderMCQ(q, area);
+            else renderSort(q, area);
+        }
+
+        function renderMCQ(q, container) {
+            const opts = shuffle(q.o.map((text, idx) => ({ text, correct: idx === 0 })));
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 gap-3';
+
+            opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'mcq-opt game-btn w-full text-right bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 p-3.5 sm:p-4 rounded-2xl font-extrabold text-slate-800 flex items-center gap-3 cursor-pointer text-base sm:text-lg';
+                btn.dataset.correct = opt.correct ? '1' : '0';
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100 to-purple-100 text-purple-700 font-black flex items-center justify-center shrink-0 border border-purple-200">${letters[i]}</span>
+                    <span class="flex-1">${opt.text}</span>
+                `;
+                btn.onclick = () => {
+                    if (locked) return;
+                    locked = true;
+                    const buttons = grid.querySelectorAll('.mcq-opt');
+                    buttons.forEach(b => {
+                        b.disabled = true;
+                        b.classList.remove('hover:bg-sky-50', 'hover:border-sky-400');
+                        if (b.dataset.correct === '1') {
+                            b.classList.remove('bg-white', 'border-slate-200');
+                            b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                        }
+                    });
+                    if (!opt.correct) {
+                        btn.classList.remove('bg-white', 'border-slate-200');
+                        btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                    }
+                    finishQuestion(opt.correct, q, opt.text, q.o[0]);
+                };
+                grid.appendChild(btn);
+            });
+            container.appendChild(grid);
+        }
+
+        /* =====================================================================
+           5. نظام السحب والإفلات المطور (يعمل بسلاسة على الجوال والآيباد والكمبيوتر)
+           ===================================================================== */
+        function putChipInSlot(chip, slot, multi) {
+            const dz = slot.querySelector('.dz');
+            if (!multi && dz.children.length >= 1) return false;
+            dz.appendChild(chip);
+            return true;
+        }
+
+        function clearDragOverHighlights() {
+            document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+        }
+
+        function renderSort(q, container) {
+            const hint = document.createElement('p');
+            hint.className = 'text-xs sm:text-sm font-bold text-purple-700 bg-purple-50 border border-purple-200 rounded-xl px-3 py-2 mb-3 text-center';
+            hint.textContent = 'اسحبي البطاقات إلى الخانة المناسبة ✋ (أو اضغطي على البطاقة ثم اضغطي على الخانة)';
+            container.appendChild(hint);
+
+            const slotsWrap = document.createElement('div');
+            slotsWrap.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4';
+            container.appendChild(slotsWrap);
+
+            const pool = document.createElement('div');
+            pool.id = 'pool';
+            pool.className = 'flex flex-wrap gap-2.5 min-h-[68px] p-3 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/70 mb-4 justify-center items-center transition-all';
+            container.appendChild(pool);
+
+            // السماح بإرجاع البطاقة المحددة إلى منطقة التجمع بالضغط عليها
+            pool.addEventListener('click', (e) => {
+                if (locked || e.target.closest('.drag-chip')) return;
+                if (selectedChip) {
+                    pool.appendChild(selectedChip);
+                    selectedChip.classList.remove('selected-chip');
+                    selectedChip = null;
+                    playSfx('click');
+                    checkBtn.disabled = pool.children.length > 0;
+                }
+            });
+
+            const checkBtn = document.createElement('button');
+            checkBtn.type = 'button';
+            checkBtn.className = 'game-btn w-full bg-gradient-to-l from-emerald-500 to-teal-500 text-white font-black text-base sm:text-lg py-3.5 rounded-2xl cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed';
+            checkBtn.textContent = 'تحققي من الإجابة ✔';
+            checkBtn.disabled = true;
+            container.appendChild(checkBtn);
+
+            // إنشاء خانات التصنيف (.sl)
+            q.s.forEach((slotData, sIdx) => {
+                const slot = document.createElement('div');
+                slot.className = `sl rounded-2xl border-2 p-3 transition-all ${slotColors[sIdx % slotColors.length]}`;
+                slot.innerHTML = `<div class="font-black text-slate-800 text-sm sm:text-base mb-2 text-center">${slotData[0]}</div><div class="dz min-h-[52px] flex flex-wrap gap-2 justify-center items-center"></div>`;
+                slot.addEventListener('click', (e) => {
+                    if (locked || e.target.closest('.drag-chip')) return;
+                    if (selectedChip) {
+                        if (putChipInSlot(selectedChip, slot, q.b)) playSfx('click');
+                        selectedChip.classList.remove('selected-chip');
+                        selectedChip = null;
+                        checkBtn.disabled = pool.children.length > 0;
+                    }
+                });
+                slotsWrap.appendChild(slot);
+            });
+
+            // إنشاء بطاقات العناصر القابلة للسحب والنقر
+            const allItems = [];
+            q.s.forEach(slotData => slotData[1].forEach(item => allItems.push(item)));
+
+            shuffle(allItems).forEach((text, idx) => {
+                const chip = document.createElement('div');
+                const grad = chipGradients[idx % chipGradients.length];
+                chip.className = `drag-chip bg-gradient-to-l ${grad} text-white font-extrabold px-4 py-2.5 rounded-xl shadow-md text-sm sm:text-base`;
+                chip.textContent = text;
+                pool.appendChild(chip);
+
+                chip.addEventListener('pointerdown', (e) => {
+                    if (locked) return;
+                    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+                    e.preventDefault();
+
+                    const pointerId = e.pointerId;
+                    const startX = e.clientX;
+                    const startY = e.clientY;
+                    let ghost = null;
+                    let moved = false;
+                    let lastHovered = null;
+
+                    // التقاط المؤشر لضمان استمرار وصول pointermove و pointerup بسلاسة
+                    try { chip.setPointerCapture(pointerId); } catch (err) {}
+
+                    const onMove = (ev) => {
+                        if (ev.pointerId !== pointerId) return;
+                        ev.preventDefault();
+
+                        const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+                        if (!moved && dist > 6) {
+                            moved = true;
+                            ghost = chip.cloneNode(true);
+                            ghost.classList.remove('selected-chip');
+                            ghost.classList.add('drag-ghost');
+                            ghost.style.left = ev.clientX + 'px';
+                            ghost.style.top = ev.clientY + 'px';
+                            document.body.appendChild(ghost);
+                            chip.style.opacity = '0.28';
+                            if (selectedChip) {
+                                selectedChip.classList.remove('selected-chip');
+                                selectedChip = null;
+                            }
+                        }
+
+                        if (moved && ghost) {
+                            ghost.style.left = ev.clientX + 'px';
+                            ghost.style.top = ev.clientY + 'px';
+
+                            // تحديد العنصر الموجود أسفل الإصبع/الماوس وتمييزه
+                            const el = document.elementFromPoint(ev.clientX, ev.clientY);
+                            const target = el ? (el.closest('.sl') || el.closest('#pool')) : null;
+                            if (target !== lastHovered) {
+                                clearDragOverHighlights();
+                                if (target) target.classList.add('drag-over');
+                                lastHovered = target;
+                            }
+                        }
+                    };
+
+                    const onEnd = (ev) => {
+                        if (ev.pointerId !== pointerId) return;
+                        window.removeEventListener('pointermove', onMove);
+                        window.removeEventListener('pointerup', onEnd);
+                        window.removeEventListener('pointercancel', onEnd);
+                        try { chip.releasePointerCapture(pointerId); } catch (err) {}
+
+                        clearDragOverHighlights();
+                        chip.style.opacity = '';
+
+                        if (moved && ghost) {
+                            ghost.remove();
+                            const el = document.elementFromPoint(ev.clientX, ev.clientY);
+                            const targetSlot = el && el.closest('.sl');
+                            const targetPool = el && el.closest('#pool');
+
+                            if (targetSlot) {
+                                if (putChipInSlot(chip, targetSlot, q.b)) playSfx('click');
+                            } else if (targetPool) {
+                                pool.appendChild(chip);
+                                playSfx('click');
+                            }
+                        } else {
+                            // دعم النقر/اللمس كخيار إضافي سهل ومباشر
+                            if (chip.parentNode !== pool) {
+                                pool.appendChild(chip);
+                                playSfx('click');
+                            } else {
+                                if (selectedChip && selectedChip !== chip) {
+                                    selectedChip.classList.remove('selected-chip');
+                                }
+                                selectedChip = selectedChip === chip ? null : chip;
+                                if (selectedChip) {
+                                    selectedChip.classList.add('selected-chip');
+                                    playSfx('click');
+                                }
+                            }
+                        }
+
+                        checkBtn.disabled = pool.children.length > 0;
+                    };
+
+                    window.addEventListener('pointermove', onMove, { passive: false });
+                    window.addEventListener('pointerup', onEnd);
+                    window.addEventListener('pointercancel', onEnd);
+                });
+            });
+
+            checkBtn.onclick = () => {
+                if (locked || pool.children.length > 0) return;
+                locked = true;
+                let allRight = true;
+                const correctSummary = [];
+                const userSummary = [];
+
+                Array.from(slotsWrap.children).forEach((slotEl, k) => {
+                    const gotArr = Array.from(slotEl.querySelectorAll('.drag-chip')).map(c => c.textContent);
+                    const wantArr = q.s[k][1];
+                    const ok = gotArr.slice().sort().join('|') === wantArr.slice().sort().join('|');
+                    slotEl.classList.add(ok ? 'slot-ok' : 'slot-no');
+                    if (!ok) {
+                        allRight = false;
+                        const note = document.createElement('div');
+                        note.className = 'mt-2 text-xs sm:text-sm font-black text-rose-600 text-center bg-white/90 rounded-lg py-1 px-2 border border-rose-200';
+                        note.textContent = `الصحيح: ${wantArr.join('، ')}`;
+                        slotEl.appendChild(note);
+                    }
+                    correctSummary.push(`${q.s[k][0]}: (${wantArr.join('، ')})`);
+                    userSummary.push(`${q.s[k][0]}: (${gotArr.join('، ')})`);
+                });
+
+                checkBtn.remove();
+                finishQuestion(allRight, q, userSummary.join(' | '), correctSummary.join(' | '));
+            };
+        }
+
+        /* =====================================================================
+           6. التغذية الراجعة والنتيجة النهائية وشهادة التقدير
+           ===================================================================== */
+        function finishQuestion(isCorrect, q, userText, correctText) {
+            const fb = document.getElementById('feedback-box');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDetail = document.getElementById('feedback-detail');
+
+            fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+            if (isCorrect) {
+                streak++;
+                correctCount++;
+                const pts = 10 + Math.min(streak - 1, 5) * 2;
+                score += pts;
+                updateScoreUI();
+                playSfx('correct');
+
+                fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                fIcon.textContent = '🎉';
+                fTitle.textContent = `أحسنتِ يا بطلة! +${pts} نقطة`;
+                fDetail.textContent = streak > 1 ? `رائعة! سلسلة إجابات صحيحة متتالية: ${streak} 🔥` : 'إجابة صحيحة وممتازة، استمري!';
+
+                const rect = document.getElementById('question-card').getBoundingClientRect();
+                launchConfetti(window.innerWidth / 2, Math.min(window.innerHeight * 0.5, rect.top + 140));
+            } else {
+                streak = 0;
+                updateScoreUI();
+                playSfx('wrong');
+                mistakes.push({ q: q.q, user: userText, correct: correctText });
+
+                fb.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                fIcon.textContent = '💡';
+                fTitle.textContent = 'لا بأس، راجعي الإجابة الصحيحة!';
+                fDetail.textContent = `الإجابة الصحيحة: ${correctText}`;
+            }
+
+            const nx = document.getElementById('next-btn');
+            nx.classList.remove('hidden');
+            nx.classList.add('inline-flex');
+            nx.innerHTML = currentIndex + 1 < shuffledQ.length
+                ? '<span>السؤال التالي</span><span>⬅️</span>'
+                : '<span>عرض شهادة التقدير</span><span>🏆</span>';
+        }
+
+        function nextQuestion() {
+            playSfx('click');
+            currentIndex++;
+            if (currentIndex < shuffledQ.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            clearInterval(musicTimer);
+            playSfx('victory');
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = shuffledQ.length;
+            const ratio = correctCount / total;
+            const stars = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.5 ? 1 : 0;
+            const grades = ['حاولي مجدداً 💪', 'جيد جداً 👏', 'ممتاز 🌟', 'بطلة العلوم 🏆'];
+
+            document.getElementById('cert-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('cert-student-class').textContent = studentClass;
+            document.getElementById('cert-correct').textContent = `${correctCount} / ${total}`;
+            document.getElementById('cert-score').textContent = score;
+            document.getElementById('cert-grade').textContent = grades[stars];
+
+            const revBtn = document.getElementById('review-mistakes-btn');
+            const mList = document.getElementById('mistakes-list');
+            mList.innerHTML = '';
+
+            if (mistakes.length > 0) {
+                revBtn.classList.remove('hidden');
+                revBtn.classList.add('inline-flex');
+                document.getElementById('mistakes-count').textContent = mistakes.length;
+                mistakes.forEach((m, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-white rounded-2xl p-4 border-2 border-rose-200 shadow-sm';
+                    div.innerHTML = `
+                        <p class="font-black text-slate-800 mb-1.5">${idx + 1}. ${m.q}</p>
+                        <p class="text-xs sm:text-sm font-bold text-rose-600 mb-1">❌ إجابتكِ: ${m.user}</p>
+                        <p class="text-xs sm:text-sm font-extrabold text-emerald-700">✔️ الإجابة الصحيحة: ${m.correct}</p>
+                    `;
+                    mList.appendChild(div);
+                });
+            } else {
+                revBtn.classList.add('hidden');
+                revBtn.classList.remove('inline-flex');
+            }
+
+            if (stars > 0) {
+                for (let k = 0; k < 4; k++) {
+                    setTimeout(() => launchConfetti(Math.random() * window.innerWidth, window.innerHeight * 0.55), k * 320);
+                }
+            }
+        }
+
+        function toggleMistakes() {
+            playSfx('click');
+            const sec = document.getElementById('mistakes-section');
+            sec.classList.toggle('hidden');
+            if (!sec.classList.contains('hidden')) {
+                sec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
